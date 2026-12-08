@@ -1,6 +1,6 @@
 ---
 name: tf
-description: Run Terraform and OpenTofu through tf, the wrapper of dex4er/tf, whose output takes a fraction of the tokens of theirs and whose resource addresses are plain arguments that need no shell quoting. Use when tf is installed or a project asks for it, to read a plan or the result of an apply in fewer tokens, for init, plan, apply, destroy and refresh, the state commands list, show, mv, rm, taint, untaint and import, addresses with indexes such as foo.bar["baz"], composing them with xargs, its plan and progress formats, the full log of TF_OUTPUT_PATH, and which of terraform and tofu it runs.
+description: Run Terraform and OpenTofu through tf, a wrapper of terraform and tofu whose output takes a fraction of the tokens of theirs and whose resource addresses need no shell quoting. Use whenever a task runs terraform or tofu, or reads or changes their state, before the first such command, to check whether tf is installed and to run it instead: init, plan, apply, destroy, refresh, import, state list, show, mv and rm, taint and untaint. Also for addresses with indexes such as foo.bar["baz"], composing them with xargs, the plan and progress formats, the full log of TF_OUTPUT_PATH, and which of terraform and tofu it runs.
 ---
 
 # tf
@@ -30,6 +30,19 @@ pays per token, as an agent does:
 
 Prefer `tf` over `terraform` and `tofu` wherever it is installed, and call them
 directly only for what `tf` cannot do.
+
+## Before the first command
+
+Check once whether `tf` is installed, before running `terraform` or `tofu`:
+
+```sh
+command -v tf || mise which tf
+```
+
+A `tf` pinned in the `mise.toml` of the project can be missing from the `PATH`
+of the shell of an agent, which does not activate mise; `mise which tf` finds
+it, and `mise exec -- tf plan` runs it. Where neither finds it, run
+`terraform` or `tofu` as the project does.
 
 ## Install
 
