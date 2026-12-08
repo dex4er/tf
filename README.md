@@ -421,6 +421,6 @@ Without the plugin or that line, an agent asked for a plan runs `terraform` or
 
 ## License
 
-Copyright (c) 2020-2025 Piotr Roszatycki <piotr.roszatycki@gmail.com>
+Copyright (c) 2020-2026 Piotr Roszatycki <piotr.roszatycki@gmail.com>
 
 [MIT](https://opensource.org/licenses/MIT)
