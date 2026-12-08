@@ -2,7 +2,7 @@ module github.com/dex4er/tf
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/awoodbeck/strftime v0.0.0-20180221155908-016cde65fcde
