@@ -375,6 +375,50 @@ claude plugin install tf --marketplace dex4er/tf
 The skill is in
 [plugins/tf/skills/tf/SKILL.md](plugins/tf/skills/tf/SKILL.md).
 
+### In a project of Terraform or OpenTofu
+
+For everyone who works on the project, pin `tf` with the other tools:
+
+```sh
+mise use github:dex4er/tf
+```
+
+and enable the plugin in `.claude/settings.json`, which Claude Code offers to
+install to everyone who trusts the project:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "tf": {
+      "source": {
+        "source": "github",
+        "repo": "dex4er/tf"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "tf@tf": true
+  }
+}
+```
+
+`claude plugin install tf --marketplace dex4er/tf --scope project` writes
+`enabledPlugins` only; add `extraKnownMarketplaces` for those who have not
+added the marketplace.
+
+Then say it in the `AGENTS.md` or `CLAUDE.md` of the project, which every agent
+reads, also one without the plugin:
+
+```markdown
+Run Terraform and OpenTofu through `tf` (https://github.com/dex4er/tf):
+`tf plan`, `tf apply`, `tf list` instead of `terraform` or `tofu`, with the
+skill `tf` where it is installed. If `tf` is not on the `PATH`, run it with
+`mise exec -- tf`.
+```
+
+Without the plugin or that line, an agent asked for a plan runs `terraform` or
+`tofu` as it always does; `/tf:tf` loads the skill by hand.
+
 ## License
 
 Copyright (c) 2020-2025 Piotr Roszatycki <piotr.roszatycki@gmail.com>

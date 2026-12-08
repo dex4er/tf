@@ -219,6 +219,13 @@ matter has only the fields of the format of Agent Skills, `name` and
 quotes were measured on `demo.tf`; measure them again when the filtering
 changes.
 
+The agent decides to load a skill by its description alone, so the
+description of `tf` applies to any task that runs terraform or tofu, and the
+skill itself checks whether `tf` is installed and falls back to them. A
+condition that the agent cannot tell before loading the skill, as "when tf is
+installed", kept it from loading: an agent asked for a plan ran `terraform`
+until `/tf:tf` loaded the skill by hand.
+
 ```sh
 claude plugin validate .
 claude plugin validate ./plugins/tf
