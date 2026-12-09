@@ -3,10 +3,24 @@ name: Tag semver
 on:
   workflow_dispatch:
     inputs:
-      newversion:
-        description: New version (major | minor | patch | premajor | preminor | prepatch | prerelease)
-        required: true
+      bump:
+        description: The part of the version to bump. patch, minor and major a release, as 2.15.0 after 2.14.2;
+          prepatch, preminor and premajor the first pre-release of the next version, as 2.15.0-0; prerelease the
+          next pre-release, as 2.15.0-1 after 2.15.0-0; manual takes the version below
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+          - prepatch
+          - preminor
+          - premajor
+          - prerelease
+          - manual
         default: patch
+      version:
+        description: The version of the bump manual, as "2.15.0"
+        required: false
 
 permissions:
   contents: write
@@ -29,9 +43,23 @@ jobs:
       - name: Increment semver
         id: semver
         run: |
-          echo "version=$(npx semver -i "$newversion" $(git describe --tags --abbrev=0))" >> $GITHUB_OUTPUT
+          set -eo pipefail
+          if [[ $BUMP == manual ]]; then
+            if [[ -z $VERSION ]]; then
+              echo "::error::The bump manual needs a version" >&2
+              exit 1
+            fi
+            version=$(npx semver "$VERSION") || {
+              echo "::error::$VERSION is not a version" >&2
+              exit 1
+            }
+          else
+            version=$(npx semver -i "$BUMP" "$(git describe --tags --abbrev=0)")
+          fi
+          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
         env:
-          newversion: ${{ github.event.inputs.newversion }}
+          BUMP: ${{ inputs.bump }}
+          VERSION: ${{ inputs.version }}
 
       - name: Create tag from the main branch
         if: steps.semver.outputs.version

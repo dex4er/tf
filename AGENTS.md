@@ -166,10 +166,11 @@ actions.
 ## Releases
 
 A tag `vX.Y.Z` on `main` starts the workflow Release; Tag semver creates the
-next one from the input `major`, `minor` or `patch`. GoReleaser builds the
-binaries of six platforms, as bare binaries, with an SPDX SBOM each, publishes
-the release, writes the cask of `dex4er/homebrew-tap`, and the workflow then
-attests the build provenance of `checksums.txt`.
+next one from the list of `bump`, or with `manual` the one of the input
+`version`. GoReleaser builds the binaries of six platforms, as bare
+binaries, with an SPDX SBOM each, publishes the release, writes the cask of
+`dex4er/homebrew-tap`, and the workflow then attests the build provenance of
+`checksums.txt`.
 
 - The cask is written with `HOMEBREW_GITHUB_TOKEN` of the environment
   `publishing`. When the token is expired, GoReleaser fails after the release
