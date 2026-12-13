@@ -1,6 +1,6 @@
 [tools]
 goreleaser = "2.20.5"
-yq = "4.54.3"
+yq = "4.55.1"
 
 [settings]
 idiomatic_version_file_enable_tools = ["go", "opentofu", "terraform"]
